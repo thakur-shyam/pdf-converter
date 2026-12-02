@@ -1,129 +1,288 @@
-# DocuCraft AI – AI-Powered PDF & Document Automation
+# DocuCraft AI — AI-Powered PDF & Document Automation Platform
 
-DocuCraft AI is an AI-powered document automation platform integrated with Google Gemini. It transforms rough notes, plain text, and user instructions into professionally formatted PDF documents with intelligent layouts, typography, colors, and spacing.
+An enterprise-grade document automation platform featuring an integrated **Google Gemini AI Chat** assistant. Users can provide unstructured text, rough notes, or design instructions to instantly generate publication-ready, professionally styled PDFs and documents.
+
+The AI intelligently orchestrates **alignment, margins, borders, typography, color palettes, spacing, headings, and overall layout** to ensure polished, structured, and visually balanced output.
+
+---
 
 ## 🚀 Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | Next.js 14, React 18, Tailwind CSS |
-| Backend | Python 3.14, FastAPI, Uvicorn |
-| PDF Engine | ReportLab Platypus |
-| AI Integration | Google Gemini API |
-| Runtime | Bun |
+| Layer | Technology | Purpose |
+|---|---|---|
+| **Frontend** | Next.js 14, React 18, Tailwind CSS | High-performance interactive UI, live canvas editor, responsive preview |
+| **Backend** | Python 3.14, FastAPI, Uvicorn | REST API for AI orchestration and PDF rendering |
+| **PDF Engine** | ReportLab Platypus & Custom Numbered Canvas | Vector PDF generation, page numbering, running headers and footers |
+| **Runtime & PM** | Bun 1.4.5 | JavaScript runtime and package manager |
+| **AI Integration** | Google Gemini API (`gemini-flash-lite`, `gemini-3.8-flash`) | Natural language processing, layout generation, typography selection, document editing |
 
-## ✨ Key Features
+---
 
-### 🤖 AI Document Assistant
-- Generate documents using natural language.
-- Edit and refine documents through AI chat.
-- Automatically organize unstructured content.
+## ✨ Core Capabilities
 
-### 🎨 Smart Styling & Layout
-- Multiple professional color themes.
-- Custom fonts, typography, and alignment.
-- Adjustable margins, spacing, and borders.
-- Headers, footers, and page numbering.
+### 1. 🤖 Integrated AI Chat Assistant
 
-### 📝 Interactive Document Editor
-- Edit content directly on the document canvas.
-- Add, delete, and reorder content blocks.
-- Support for headings, paragraphs, tables, lists, and signatures.
+- **Natural Language Document Generation:** Convert rough notes, drafts, contract clauses, and invoice items into structured documents.
+- **Conversational Refinement:** Modify documents using natural language instructions.
 
-### 📄 PDF Preview & Export
-- High-quality vector PDF generation.
-- Live document preview.
-- One-click PDF download.
+**Example AI Commands:**
 
-### 📑 Document Templates
-- Executive Reports
-- Professional Resumes
-- Business Invoices
-- Non-Disclosure Agreements (NDA)
+- "Switch color theme to Emerald Finance and tighten margins."
+- "Make it formal with Times-Roman and add a page border."
+- "Add a 4-column financial metrics table and executive signature block."
+- "Convert this into a sleek 1-page tech resume."
 
-## ⚙️ Installation & Setup
+### 2. 🎨 Intelligent Layout & Typography Engine
 
-### 1. Clone Repository
+**Typography & Font Pairing**
+- Modern sans-serif fonts (Helvetica).
+- Formal serif fonts (Times-Roman).
+- Technical monospace fonts (Courier).
+- Dynamic typography scaling for titles, H1-H3 headings, paragraphs, and captions.
 
-```bash
-git clone https://github.com/thakur-shyam/pdf-converter.git
-cd "pdf converter"
-```
+**Dynamic Color Harmonies**
 
-### 2. Backend Setup
+Pre-designed color palettes:
 
-```bash
-cd backend
-pip install -r requirements.txt
-```
+- Corporate Navy
+- Emerald Finance
+- Indigo Tech
+- Crimson Legal
+- Minimal Charcoal
+- Warm Terracotta
 
-Create a `.env` file inside the backend folder:
+Also supports custom HEX color selection.
 
-```env
-GEMINI_API_KEY=your_gemini_api_key
-HOST=0.0.0.0
-PORT=8000
-```
+**Adaptive Spacing & Margins**
 
-### 3. Frontend Setup
+- Compact: 24pt
+- Balanced: 38pt
+- Generous: 52pt
+- Line height multipliers: 1.2x – 1.8x.
 
-```bash
-cd frontend
-bun install
-```
+**Decor & Accents**
 
-### 4. Run the Application
+- Toggleable colored top accent bar.
+- Perimeter page borders.
+- Running headers and footers.
+- Dynamic "Page X of Y" page numbering.
 
-**Option 1 – Streamlit**
+### 3. 📝 Live Interactive Document Canvas
 
-From the project root:
+**Direct WYSIWYG In-Place Editing**
+
+Click directly on titles, subtitles, paragraphs, table cells, bullet points, and stat cards to edit content with instant feedback.
+
+**Block Management**
+
+Add, delete, and reorder different content blocks:
+
+- **Headings:** H1 to H3 with optional badges and subtitles.
+- **Paragraphs:** Lead and body text with left, center, right, and justified alignment.
+- **Stat / Metric Cards:** Highlight important KPIs with subtext and color accents.
+- **Tables:** Striped, bordered tables with custom column alignment and headers.
+- **Callout & Alert Boxes:** Info, Warning, Success, Tip, and Quote variants.
+- **Key-Value Grids:** Multi-column structured summaries.
+- **Bullet & Numbered Lists:** Checkmarks, bullets, and numbered formats.
+- **Signatures:** Signer name, title, organization, and timestamp.
+- **Dividers:** Solid, dashed, and accent styles.
+
+### 4. 📄 High-Fidelity PDF Preview & Export
+
+- **Vector PDF Compilation:** Generates native vector PDFs with accurate margins, table grids, headers, and footers.
+- **Interactive PDF Viewer:** Embedded preview modal to inspect documents before downloading.
+- **Direct Download:** One-click PDF export with success feedback.
+
+### 5. 📑 Pre-Engineered Starter Presets
+
+**Executive Strategy Report**
+- Board-ready quarterly briefing.
+- Financial stat cards and tables.
+- Executive signature section.
+
+**Staff Systems Architect Resume**
+- Professional resume layout.
+- Contact information grid.
+- Technical proficiency and career history.
+
+**Commercial Services Invoice**
+- Itemized line items.
+- Tax calculations.
+- Payment terms and wire transfer instructions.
+
+**Mutual Non-Disclosure Agreement (NDA)**
+- Formal legal document.
+- Numbered clauses.
+- Dual signatory sections.
+
+---
+
+## 🏃 Quick Start Guide
+
+### Option 1: Run via Streamlit (Easiest)
+
+Run the following command from the project root:
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Or run `run_streamlit.bat` on Windows.
+Or double-click `run_streamlit.bat` on Windows.
 
-**Option 2 – Full Stack Application**
+Open your browser at:
 
-Start the backend:
+```text
+http://localhost:8501
+```
 
-```bash
+The Streamlit application provides:
+
+- Integrated Gemini AI Chat.
+- WYSIWYG Content Blocks Editor.
+- Live styling toolbar.
+- Document customization.
+- Embedded vector PDF preview.
+
+### Option 2: Run Full Next.js & FastAPI Stack
+
+**Using Windows:**
+
+Double-click `run_dev.bat` or execute:
+
+```powershell
+.\start.ps1
+```
+
+### Start Services Individually
+
+**1. Start the FastAPI Backend**
+
+```powershell
 cd backend
 python run.py
 ```
 
-Start the frontend in another terminal:
+Backend API:
 
-```bash
+```text
+http://localhost:8000
+```
+
+Interactive API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+**2. Start the Next.js Frontend**
+
+Open another terminal:
+
+```powershell
 cd frontend
+bun install
 bun run dev
 ```
 
-## 🌐 Application URLs
+Open your browser:
 
-| Service | URL |
-|---|---|
-| Streamlit | http://localhost:8501 |
-| Next.js | http://localhost:3000 |
-| FastAPI | http://localhost:8000 |
-| API Documentation | http://localhost:8000/docs |
+```text
+http://localhost:3000
+```
+
+---
+
+## ⚙️ Environment Configuration
+
+Create a `.env` file inside the `backend/` directory.
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+HOST=0.0.0.0
+PORT=8000
+```
+
+**Important:**
+- Replace the placeholder with your actual Gemini API key.
+- Never upload `.env` or private credentials to GitHub.
+- Keep API keys securely stored in environment variables.
+
+---
 
 ## ⌨️ Keyboard Shortcuts
 
 | Shortcut | Action |
 |---|---|
-| Ctrl + P | PDF Preview |
-| Ctrl + S | Export PDF |
-| Ctrl + Z | Undo |
-| Ctrl + Y | Redo |
-
-## 🔐 Security
-
-- Store API keys in environment variables.
-- Never commit `.env` files or credentials.
-- Keep private API keys on the backend.
+| `Ctrl + P` / `Cmd + P` | Open high-resolution PDF preview |
+| `Ctrl + S` / `Cmd + S` | Export and download compiled PDF |
+| `Ctrl + Z` / `Cmd + Z` | Undo last document modification |
+| `Ctrl + Y` / `Cmd + Y` | Redo document modification |
 
 ---
 
-**DocuCraft AI** – Transforming ideas into professionally designed documents with AI.
+## 📁 Project Architecture
+
+```text
+pdf-converter/
+│
+├── backend/
+│   ├── main.py
+│   ├── document_schema.py
+│   ├── pdf_generator.py
+│   ├── gemini_service.py
+│   ├── templates.py
+│   ├── run.py
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   └── globals.css
+│   │
+│   ├── components/
+│   │   ├── ChatSidebar.tsx
+│   │   ├── DocumentCanvas.tsx
+│   │   ├── StyleToolbar.tsx
+│   │   ├── PdfPreviewModal.tsx
+│   │   ├── TemplateSelector.tsx
+│   │   └── SettingsModal.tsx
+│   │
+│   ├── lib/
+│   │   ├── types.ts
+│   │   ├── api.ts
+│   │   └── defaultDocs.ts
+│   │
+│   ├── package.json
+│   └── tailwind.config.js
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── app.py
+├── run_dev.bat
+├── run_streamlit.bat
+├── start.ps1
+├── stop.bat
+├── stop.ps1
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 🔐 Security
+
+- API keys are stored in environment variables.
+- Sensitive configuration files are excluded from Git.
+- Private API keys are never exposed in frontend code.
+- Backend handles secure Gemini API communication.
+
+---
+
+## 🎯 Project Goal
+
+DocuCraft AI aims to simplify professional document creation by combining artificial intelligence, intelligent formatting, interactive editing, and high-quality PDF generation into one platform.
+
+**DocuCraft AI — Transforming ideas into professionally designed documents with AI.**
